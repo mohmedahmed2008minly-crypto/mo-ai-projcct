@@ -188,7 +188,8 @@ function sendMessage() {
 
 function newChat() {
   document.getElementById("chat").innerHTML = "";
-  document.getElementById("welcome").style.display = "block";
+localStorage.removeItem("hamooshaChat");
+document.getElementById("welcome").style.display = "block";
   document.getElementById("question").value = "";
 }
 
