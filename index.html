@@ -1,8 +1,8 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<title>MO AI</title>
+<title>Hamooha AI</title>
 
 <style>
 body {
@@ -52,7 +52,7 @@ button {
 
 <body>
 
-<h1>MO AI</h1>
+<h1>Hamooha AI</h1>
 <p>مساعدك الذكي التجريبي</p>
 
 <div id="chat"></div>
@@ -71,7 +71,7 @@ function showMessage(type, text) {
     let item = document.createElement("div");
 
     item.className = "message " + type;
-    item.innerText = (type === "user" ? "أنت: " : "MO AI: ") + text;
+    item.innerText = (type === "user" ? "أنت: " : "Hamooha AI: ") + text;
 
     chat.appendChild(item);
 }
@@ -95,7 +95,7 @@ function loadMessages() {
     document.getElementById("chat").innerHTML = "";
 
     if (messages.length === 0) {
-        showMessage("bot", "أهلاً بك! أنا MO AI، كيف أساعدك؟");
+        showMessage("bot", "أهلاً بك! أنا Hamooha AI، كيف أساعدك؟");
     }
 
     messages.forEach(function(item) {
@@ -128,7 +128,715 @@ function getReply(message) {
         return "وعليكم السلام ورحمة الله وبركاته! أهلاً بك.";
 
     if (text.includes("اسمك"))
-        return "أنا MO AI، مساعدك الذكي.";
+        return "أنا Hamooha AI، مساعدك الذكي.";
+
+    if (text.includes("شكرا") || text.includes("شكراً"))
+        return "العفو! سعيد بمساعدتك.";
+
+    if (text.includes("مذاكرة") || text.includes("اذاكر"))
+        return "نظم وقتك وابدأ بمهمة صغيرة، وأنا أساعدك في التخطيط.";
+
+    if (text.includes("عامل ايه") || text.includes("كيف حالك"))
+        return "أنا بخير، جاهز لمساعدتك!";
+
+    return "وصلني سؤالك! أنا نسخة تجريبية ونعمل على تطوير قدراتي.";
+}
+
+function sendMessage() {
+    let input = document.getElementById("message");
+    let message = input.value.trim();
+
+    if (message === "") return;
+
+    messages.push({type: "user", text: message});
+    showMessage("user", message);
+
+    let reply = getReply(message);
+
+    messages.push({type: "bot", text: reply});
+    showMessage("bot", reply);
+
+    saveMessages();
+    input.value = "";
+    input.focus();
+}
+
+function newChat() {
+    messages = [];
+    saveMessages();
+    loadMessages();
+}
+
+document.getElementById("message").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") sendMessage();
+});
+
+loadMessages();
+
+</script>
+</body>
+</html><!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>Hamooha AI</title>
+
+<style>
+body {
+    background: #090912;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+    padding: 25px 10px;
+}
+h1 {
+    color: #ff2d70;
+    font-size: 42px;
+}
+#chat {
+    max-width: 650px;
+    margin: 25px auto;
+    min-height: 250px;
+}
+.message {
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 12px;
+    text-align: right;
+    line-height: 1.8;
+    overflow-wrap: break-word;
+}
+.user { background: #292943; }
+.bot { background: #3b1930; }
+input {
+    width: 65%;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 17px;
+}
+button {
+    background: #ff2d70;
+    color: white;
+    border: none;
+    padding: 14px 20px;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Hamooha AI</h1>
+<p>مساعدك الذكي التجريبي</p>
+
+<div id="chat"></div>
+
+<input id="message" placeholder="اكتب رسالتك هنا">
+
+<button onclick="sendMessage()">إرسال</button>
+<button onclick="newChat()">محادثة جديدة</button>
+
+<script>
+
+let messages = [];
+
+function showMessage(type, text) {
+    let chat = document.getElementById("chat");
+    let item = document.createElement("div");
+
+    item.className = "message " + type;
+    item.innerText = (type === "user" ? "أنت: " : "Hamooha AI: ") + text;
+
+    chat.appendChild(item);
+}
+
+function saveMessages() {
+    try {
+        localStorage.setItem("mo_ai_messages", JSON.stringify(messages));
+    } catch (error) {
+        console.log("تعذر حفظ المحادثة");
+    }
+}
+
+function loadMessages() {
+    try {
+        let saved = localStorage.getItem("mo_ai_messages");
+        if (saved) messages = JSON.parse(saved);
+    } catch (error) {
+        messages = [];
+    }
+
+    document.getElementById("chat").innerHTML = "";
+
+    if (messages.length === 0) {
+        showMessage("bot", "أهلاً بك! أنا Hamooha AI، كيف أساعدك؟");
+    }
+
+    messages.forEach(function(item) {
+        showMessage(item.type, item.text);
+    });
+}
+
+function getReply(message) {
+    let text = message.toLowerCase();
+
+    let calculation = text.match(
+        /^\s*(-?\d+(?:\.\d+)?)\s*([+\-*/])\s*(-?\d+(?:\.\d+)?)\s*$/
+    );
+
+    if (calculation) {
+        let a = Number(calculation[1]);
+        let op = calculation[2];
+        let b = Number(calculation[3]);
+
+        if (op === "+") return "الناتج: " + (a + b);
+        if (op === "-") return "الناتج: " + (a - b);
+        if (op === "*") return "الناتج: " + (a * b);
+        if (op === "/") {
+            if (b === 0) return "لا يمكن القسمة على صفر.";
+            return "الناتج: " + (a / b);
+        }
+    }
+
+    if (text.includes("السلام عليكم"))
+        return "وعليكم السلام ورحمة الله وبركاته! أهلاً بك.";
+
+    if (text.includes("اسمك"))
+        return "أنا Hamooha AI، مساعدك الذكي.";
+
+    if (text.includes("شكرا") || text.includes("شكراً"))
+        return "العفو! سعيد بمساعدتك.";
+
+    if (text.includes("مذاكرة") || text.includes("اذاكر"))
+        return "نظم وقتك وابدأ بمهمة صغيرة، وأنا أساعدك في التخطيط.";
+
+    if (text.includes("عامل ايه") || text.includes("كيف حالك"))
+        return "أنا بخير، جاهز لمساعدتك!";
+
+    return "وصلني سؤالك! أنا نسخة تجريبية ونعمل على تطوير قدراتي.";
+}
+
+function sendMessage() {
+    let input = document.getElementById("message");
+    let message = input.value.trim();
+
+    if (message === "") return;
+
+    messages.push({type: "user", text: message});
+    showMessage("user", message);
+
+    let reply = getReply(message);
+
+    messages.push({type: "bot", text: reply});
+    showMessage("bot", reply);
+
+    saveMessages();
+    input.value = "";
+    input.focus();
+}
+
+function newChat() {
+    messages = [];
+    saveMessages();
+    loadMessages();
+}
+
+document.getElementById("message").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") sendMessage();
+});
+
+loadMessages();
+
+</script>
+</body>
+</html><!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>Hamooha AI</title>
+
+<style>
+body {
+    background: #090912;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+    padding: 25px 10px;
+}
+h1 {
+    color: #ff2d70;
+    font-size: 42px;
+}
+#chat {
+    max-width: 650px;
+    margin: 25px auto;
+    min-height: 250px;
+}
+.message {
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 12px;
+    text-align: right;
+    line-height: 1.8;
+    overflow-wrap: break-word;
+}
+.user { background: #292943; }
+.bot { background: #3b1930; }
+input {
+    width: 65%;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 17px;
+}
+button {
+    background: #ff2d70;
+    color: white;
+    border: none;
+    padding: 14px 20px;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Hamooha AI</h1>
+<p>مساعدك الذكي التجريبي</p>
+
+<div id="chat"></div>
+
+<input id="message" placeholder="اكتب رسالتك هنا">
+
+<button onclick="sendMessage()">إرسال</button>
+<button onclick="newChat()">محادثة جديدة</button>
+
+<script>
+
+let messages = [];
+
+function showMessage(type, text) {
+    let chat = document.getElementById("chat");
+    let item = document.createElement("div");
+
+    item.className = "message " + type;
+    item.innerText = (type === "user" ? "أنت: " : "Hamooha AI: ") + text;
+
+    chat.appendChild(item);
+}
+
+function saveMessages() {
+    try {
+        localStorage.setItem("mo_ai_messages", JSON.stringify(messages));
+    } catch (error) {
+        console.log("تعذر حفظ المحادثة");
+    }
+}
+
+function loadMessages() {
+    try {
+        let saved = localStorage.getItem("mo_ai_messages");
+        if (saved) messages = JSON.parse(saved);
+    } catch (error) {
+        messages = [];
+    }
+
+    document.getElementById("chat").innerHTML = "";
+
+    if (messages.length === 0) {
+        showMessage("bot", "أهلاً بك! أنا Hamooha AI، كيف أساعدك؟");
+    }
+
+    messages.forEach(function(item) {
+        showMessage(item.type, item.text);
+    });
+}
+
+function getReply(message) {
+    let text = message.toLowerCase();
+
+    let calculation = text.match(
+        /^\s*(-?\d+(?:\.\d+)?)\s*([+\-*/])\s*(-?\d+(?:\.\d+)?)\s*$/
+    );
+
+    if (calculation) {
+        let a = Number(calculation[1]);
+        let op = calculation[2];
+        let b = Number(calculation[3]);
+
+        if (op === "+") return "الناتج: " + (a + b);
+        if (op === "-") return "الناتج: " + (a - b);
+        if (op === "*") return "الناتج: " + (a * b);
+        if (op === "/") {
+            if (b === 0) return "لا يمكن القسمة على صفر.";
+            return "الناتج: " + (a / b);
+        }
+    }
+
+    if (text.includes("السلام عليكم"))
+        return "وعليكم السلام ورحمة الله وبركاته! أهلاً بك.";
+
+    if (text.includes("اسمك"))
+        return "أنا Hamooha AI، مساعدك الذكي.";
+
+    if (text.includes("شكرا") || text.includes("شكراً"))
+        return "العفو! سعيد بمساعدتك.";
+
+    if (text.includes("مذاكرة") || text.includes("اذاكر"))
+        return "نظم وقتك وابدأ بمهمة صغيرة، وأنا أساعدك في التخطيط.";
+
+    if (text.includes("عامل ايه") || text.includes("كيف حالك"))
+        return "أنا بخير، جاهز لمساعدتك!";
+
+    return "وصلني سؤالك! أنا نسخة تجريبية ونعمل على تطوير قدراتي.";
+}
+
+function sendMessage() {
+    let input = document.getElementById("message");
+    let message = input.value.trim();
+
+    if (message === "") return;
+
+    messages.push({type: "user", text: message});
+    showMessage("user", message);
+
+    let reply = getReply(message);
+
+    messages.push({type: "bot", text: reply});
+    showMessage("bot", reply);
+
+    saveMessages();
+    input.value = "";
+    input.focus();
+}
+
+function newChat() {
+    messages = [];
+    saveMessages();
+    loadMessages();
+}
+
+document.getElementById("message").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") sendMessage();
+});
+
+loadMessages();
+
+</script>
+</body>
+</html><!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>Hamooha AI</title>
+
+<style>
+body {
+    background: #090912;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+    padding: 25px 10px;
+}
+h1 {
+    color: #ff2d70;
+    font-size: 42px;
+}
+#chat {
+    max-width: 650px;
+    margin: 25px auto;
+    min-height: 250px;
+}
+.message {
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 12px;
+    text-align: right;
+    line-height: 1.8;
+    overflow-wrap: break-word;
+}
+.user { background: #292943; }
+.bot { background: #3b1930; }
+input {
+    width: 65%;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 17px;
+}
+button {
+    background: #ff2d70;
+    color: white;
+    border: none;
+    padding: 14px 20px;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Hamooha AI</h1>
+<p>مساعدك الذكي التجريبي</p>
+
+<div id="chat"></div>
+
+<input id="message" placeholder="اكتب رسالتك هنا">
+
+<button onclick="sendMessage()">إرسال</button>
+<button onclick="newChat()">محادثة جديدة</button>
+
+<script>
+
+let messages = [];
+
+function showMessage(type, text) {
+    let chat = document.getElementById("chat");
+    let item = document.createElement("div");
+
+    item.className = "message " + type;
+    item.innerText = (type === "user" ? "أنت: " : "Hamooha AI: ") + text;
+
+    chat.appendChild(item);
+}
+
+function saveMessages() {
+    try {
+        localStorage.setItem("mo_ai_messages", JSON.stringify(messages));
+    } catch (error) {
+        console.log("تعذر حفظ المحادثة");
+    }
+}
+
+function loadMessages() {
+    try {
+        let saved = localStorage.getItem("mo_ai_messages");
+        if (saved) messages = JSON.parse(saved);
+    } catch (error) {
+        messages = [];
+    }
+
+    document.getElementById("chat").innerHTML = "";
+
+    if (messages.length === 0) {
+        showMessage("bot", "أهلاً بك! أنا Hamooha AI، كيف أساعدك؟");
+    }
+
+    messages.forEach(function(item) {
+        showMessage(item.type, item.text);
+    });
+}
+
+function getReply(message) {
+    let text = message.toLowerCase();
+
+    let calculation = text.match(
+        /^\s*(-?\d+(?:\.\d+)?)\s*([+\-*/])\s*(-?\d+(?:\.\d+)?)\s*$/
+    );
+
+    if (calculation) {
+        let a = Number(calculation[1]);
+        let op = calculation[2];
+        let b = Number(calculation[3]);
+
+        if (op === "+") return "الناتج: " + (a + b);
+        if (op === "-") return "الناتج: " + (a - b);
+        if (op === "*") return "الناتج: " + (a * b);
+        if (op === "/") {
+            if (b === 0) return "لا يمكن القسمة على صفر.";
+            return "الناتج: " + (a / b);
+        }
+    }
+
+    if (text.includes("السلام عليكم"))
+        return "وعليكم السلام ورحمة الله وبركاته! أهلاً بك.";
+
+    if (text.includes("اسمك"))
+        return "أنا Hamooha AI، مساعدك الذكي.";
+
+    if (text.includes("شكرا") || text.includes("شكراً"))
+        return "العفو! سعيد بمساعدتك.";
+
+    if (text.includes("مذاكرة") || text.includes("اذاكر"))
+        return "نظم وقتك وابدأ بمهمة صغيرة، وأنا أساعدك في التخطيط.";
+
+    if (text.includes("عامل ايه") || text.includes("كيف حالك"))
+        return "أنا بخير، جاهز لمساعدتك!";
+
+    return "وصلني سؤالك! أنا نسخة تجريبية ونعمل على تطوير قدراتي.";
+}
+
+function sendMessage() {
+    let input = document.getElementById("message");
+    let message = input.value.trim();
+
+    if (message === "") return;
+
+    messages.push({type: "user", text: message});
+    showMessage("user", message);
+
+    let reply = getReply(message);
+
+    messages.push({type: "bot", text: reply});
+    showMessage("bot", reply);
+
+    saveMessages();
+    input.value = "";
+    input.focus();
+}
+
+function newChat() {
+    messages = [];
+    saveMessages();
+    loadMessages();
+}
+
+document.getElementById("message").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") sendMessage();
+});
+
+loadMessages();
+
+</script>
+</body>
+</html><!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>Hamooha AI</title>
+
+<style>
+body {
+    background: #090912;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+    padding: 25px 10px;
+}
+h1 {
+    color: #ff2d70;
+    font-size: 42px;
+}
+#chat {
+    max-width: 650px;
+    margin: 25px auto;
+    min-height: 250px;
+}
+.message {
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 12px;
+    text-align: right;
+    line-height: 1.8;
+    overflow-wrap: break-word;
+}
+.user { background: #292943; }
+.bot { background: #3b1930; }
+input {
+    width: 65%;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 17px;
+}
+button {
+    background: #ff2d70;
+    color: white;
+    border: none;
+    padding: 14px 20px;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Hamooha AI</h1>
+<p>مساعدك الذكي التجريبي</p>
+
+<div id="chat"></div>
+
+<input id="message" placeholder="اكتب رسالتك هنا">
+
+<button onclick="sendMessage()">إرسال</button>
+<button onclick="newChat()">محادثة جديدة</button>
+
+<script>
+
+let messages = [];
+
+function showMessage(type, text) {
+    let chat = document.getElementById("chat");
+    let item = document.createElement("div");
+
+    item.className = "message " + type;
+    item.innerText = (type === "user" ? "أنت: " : "Hamooha AI: ") + text;
+
+    chat.appendChild(item);
+}
+
+function saveMessages() {
+    try {
+        localStorage.setItem("mo_ai_messages", JSON.stringify(messages));
+    } catch (error) {
+        console.log("تعذر حفظ المحادثة");
+    }
+}
+
+function loadMessages() {
+    try {
+        let saved = localStorage.getItem("mo_ai_messages");
+        if (saved) messages = JSON.parse(saved);
+    } catch (error) {
+        messages = [];
+    }
+
+    document.getElementById("chat").innerHTML = "";
+
+    if (messages.length === 0) {
+        showMessage("bot", "أهلاً بك! أنا Hamooha AI، كيف أساعدك؟");
+    }
+
+    messages.forEach(function(item) {
+        showMessage(item.type, item.text);
+    });
+}
+
+function getReply(message) {
+    let text = message.toLowerCase();
+
+    let calculation = text.match(
+        /^\s*(-?\d+(?:\.\d+)?)\s*([+\-*/])\s*(-?\d+(?:\.\d+)?)\s*$/
+    );
+
+    if (calculation) {
+        let a = Number(calculation[1]);
+        let op = calculation[2];
+        let b = Number(calculation[3]);
+
+        if (op === "+") return "الناتج: " + (a + b);
+        if (op === "-") return "الناتج: " + (a - b);
+        if (op === "*") return "الناتج: " + (a * b);
+        if (op === "/") {
+            if (b === 0) return "لا يمكن القسمة على صفر.";
+            return "الناتج: " + (a / b);
+        }
+    }
+
+    if (text.includes("السلام عليكم"))
+        return "وعليكم السلام ورحمة الله وبركاته! أهلاً بك.";
+
+    if (text.includes("اسمك"))
+        return "أنا Hamooha AI، مساعدك الذكي.";
 
     if (text.includes("شكرا") || text.includes("شكراً"))
         return "العفو! سعيد بمساعدتك.";
