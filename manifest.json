@@ -1,0 +1,12 @@
+{
+  "name": "Hamoosha AI",
+  "short_name": "Hamoosha",
+  "description": "Your AI Assistant",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101020",
+  "theme_color": "#101020",
+  "orientation": "portrait",
+  "lang": "ar",
+  "dir": "rtl"
+}
