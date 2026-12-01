@@ -8,5 +8,13 @@
   "theme_color": "#101020",
   "orientation": "portrait",
   "lang": "ar",
-  "dir": "rtl"
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "./WhatsApp%20Image%202026-12-01%20at%209.52.50%20PM.jpeg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
 }
