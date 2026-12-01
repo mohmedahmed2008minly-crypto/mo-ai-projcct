@@ -4,206 +4,358 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hamoosha AI</title>
+
 <style>
 * {
   box-sizing: border-box;
 }
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
   background: #101020;
   color: white;
   min-height: 100vh;
-  display: flex;
 }
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
 .sidebar {
   width: 250px;
   background: #17172b;
-  padding: 25px 18px;
-  border-left: 1px solid #292943;
+  padding: 22px;
+  border-left: 1px solid #292941;
 }
+
 .logo {
   font-size: 25px;
   font-weight: bold;
-  color: #d68aff;
-  margin-bottom: 35px;
+  color: #a78bfa;
+  margin-bottom: 30px;
 }
+
 .new-chat {
   width: 100%;
-  padding: 14px;
+  padding: 13px;
   border: 1px solid #555078;
-  border-radius: 12px;
-  background: #24243d;
+  border-radius: 10px;
+  background: #272442;
   color: white;
-  font-size: 15px;
   cursor: pointer;
+  font-size: 15px;
 }
+
+.new-chat:hover {
+  background: #39325f;
+}
+
+.sidebar-note {
+  color: #9996b5;
+  font-size: 13px;
+  margin-top: 25px;
+  line-height: 1.8;
+}
+
 .main {
   flex: 1;
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
-  padding: 25px;
+  min-width: 0;
 }
-.top {
-  text-align: center;
-  font-size: 14px;
-  color: #aaa;
+
+.topbar {
+  padding: 20px;
+  border-bottom: 1px solid #292941;
+  font-size: 20px;
+  font-weight: bold;
+  color: #ddd6fe;
 }
-.welcome {
-  margin: auto;
-  text-align: center;
-  width: 100%;
-  max-width: 700px;
-}
-.welcome h1 {
-  font-size: 38px;
-  color: #d68aff;
-}
-.welcome p {
-  color: #bbb;
-  font-size: 17px;
-}
+
 .chat {
-  width: 100%;
-  max-width: 800px;
-  margin: 20px auto;
   flex: 1;
+  padding: 25px;
   overflow-y: auto;
 }
+
+.welcome {
+  text-align: center;
+  margin: 100px auto 30px;
+  max-width: 500px;
+}
+
+.welcome h1 {
+  color: #a78bfa;
+  font-size: 32px;
+}
+
+.welcome p {
+  color: #b9b7cc;
+  line-height: 1.8;
+}
+
 .message {
+  max-width: 750px;
+  margin: 15px auto;
   padding: 14px 18px;
-  margin: 12px 0;
   border-radius: 14px;
-  line-height: 1.7;
-  max-width: 85%;
+  line-height: 1.8;
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
+
 .user {
-  background: #663c91;
+  background: #39305f;
   margin-right: auto;
+  margin-left: 0;
 }
+
 .bot {
-  background: #25253d;
+  background: #202039;
+  border: 1px solid #343451;
   margin-left: auto;
+  margin-right: 0;
 }
+
 .input-area {
-  max-width: 800px;
-  width: 100%;
-  margin: 15px auto 0;
+  padding: 18px;
+  border-top: 1px solid #292941;
   display: flex;
   gap: 10px;
+  max-width: 900px;
+  width: 100%;
+  margin: auto;
 }
-input {
+
+.input-area input {
   flex: 1;
-  padding: 17px;
-  border: 1px solid #484866;
-  border-radius: 14px;
-  background: #202037;
+  min-width: 0;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #494565;
+  background: #202039;
   color: white;
   font-size: 16px;
   outline: none;
 }
+
+.input-area input:focus {
+  border-color: #a78bfa;
+}
+
 .send {
-  padding: 0 24px;
+  padding: 0 23px;
   border: none;
-  border-radius: 14px;
-  background: #b76be5;
+  border-radius: 12px;
+  background: #7955d9;
   color: white;
   font-size: 16px;
   cursor: pointer;
 }
+
+.send:hover {
+  background: #916df0;
+}
+
 .footer {
   text-align: center;
-  color: #777;
+  color: #77758e;
   font-size: 12px;
-  margin-top: 12px;
+  padding: 0 10px 12px;
 }
-@media(max-width:650px) {
+
+@media (max-width: 650px) {
   .sidebar {
-    display: none;
+    width: 115px;
+    padding: 12px;
   }
-  .main {
-    padding: 15px;
+
+  .logo {
+    font-size: 17px;
   }
+
+  .sidebar-note {
+    font-size: 11px;
+  }
+
+  .chat {
+    padding: 12px;
+  }
+
+  .welcome {
+    margin-top: 65px;
+  }
+
   .welcome h1 {
-    font-size: 30px;
+    font-size: 25px;
+  }
+
+  .input-area {
+    padding: 10px;
+  }
+
+  .send {
+    padding: 0 14px;
   }
 }
 </style>
 </head>
+
 <body>
 
-<aside class="sidebar">
-  <div class="logo">Hamoosha AI</div>
-  <button class="new-chat" onclick="newChat()">+ محادثة جديدة</button>
-</aside>
+<div class="app">
 
-<main class="main">
-  <div class="top">مساعدك الذكي</div>
+  <aside class="sidebar">
+    <div class="logo">Hamoosha AI</div>
 
-  <section class="welcome" id="welcome">
-    <h1>أهلاً بك في Hamoosha AI</h1>
-    <p>اسألني عن أي شيء، وسنعمل على تطوير المساعد معاً.</p>
-  </section>
+    <button class="new-chat" id="newChat">
+      + محادثة جديدة
+    </button>
 
-  <section class="chat" id="chat"></section>
+    <div class="sidebar-note">
+      مساعدك الذكي<br>
+      الإصدار الأول
+    </div>
+  </aside>
 
-  <div class="input-area">
-    <input id="question" type="text" placeholder="اكتب رسالتك هنا...">
-    <button class="send" onclick="sendMessage()">إرسال</button>
-  </div>
+  <main class="main">
 
-  <div class="footer">
-    Hamoosha AI — الإصدار التجريبي
-  </div>
-</main>
+    <div class="topbar">
+      Hamoosha AI
+    </div>
+
+    <div class="chat" id="chat">
+
+      <div class="welcome" id="welcome">
+        <h1>أهلاً بك في Hamoosha AI</h1>
+        <p>
+          اكتب سؤالك في الأسفل وابدأ محادثة جديدة.
+          نحن نعمل على تطوير المساعد باستمرار.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="input-area">
+      <input
+        type="text"
+        id="question"
+        placeholder="اكتب رسالتك هنا..."
+        autocomplete="off"
+      >
+
+      <button class="send" id="send">
+        إرسال
+      </button>
+    </div>
+
+    <div class="footer">
+      Hamoosha AI - الإصدار الأول
+    </div>
+
+  </main>
+</div>
 
 <script>
-function sendMessage() {
-  const input = document.getElementById("question");
-  const chat = document.getElementById("chat");
-  const welcome = document.getElementById("welcome");
-  const message = input.value.trim();
+const chat = document.getElementById("chat");
+const question = document.getElementById("question");
+const sendButton = document.getElementById("send");
+const newChatButton = document.getElementById("newChat");
+const welcome = document.getElementById("welcome");
 
-  if (message === "") return;
+const STORAGE_KEY = "hamooshaChat";
 
-  welcome.style.display = "none";
+function saveMessages() {
+  const messages = [];
 
-  const userMessage = document.createElement("div");
-  userMessage.className = "message user";
-  userMessage.textContent = message;
-  chat.appendChild(userMessage);
+  document.querySelectorAll("#chat .message").forEach(function(item) {
+    messages.push({
+      text: item.textContent,
+      type: item.classList.contains("user") ? "user" : "bot"
+    });
+  });
 
-  input.value = "";
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
+}
 
-  const botMessage = document.createElement("div");
-  botMessage.className = "message bot";
-  botMessage.textContent =
-    "أهلاً بك! أنا Hamoosha AI، وما زلنا نعمل على تطويري وربطي بالذكاء الاصطناعي الحقيقي. ❤️";
-  chat.appendChild(botMessage);
-saveMessages();
+function addMessage(text, type) {
+  const message = document.createElement("div");
+
+  message.className = "message " + type;
+  message.textContent = text;
+
+  chat.appendChild(message);
   chat.scrollTop = chat.scrollHeight;
 }
 
-function newChat() {
+function loadMessages() {
+  const saved = localStorage.getItem(STORAGE_KEY);
 
-document.getElementById("question").addEventListener("keydown", function(event) {
+  if (!saved) return;
+
+  try {
+    const messages = JSON.parse(saved);
+
+    if (messages.length > 0) {
+      welcome.style.display = "none";
+    }
+
+    messages.forEach(function(item) {
+      addMessage(item.text, item.type);
+    });
+
+  } catch (error) {
+    localStorage.removeItem(STORAGE_KEY);
+  }
+}
+
+function sendMessage() {
+  const text = question.value.trim();
+
+  if (text === "") return;
+
+  welcome.style.display = "none";
+
+  addMessage(text, "user");
+
+  question.value = "";
+
+  addMessage(
+    "أهلاً بك! أنا Hamoosha AI. الواجهة جاهزة، ونعمل على ربطي بالذكاء الاصطناعي الحقيقي.",
+    "bot"
+  );
+
+  saveMessages();
+  question.focus();
+}
+
+function newChat() {
+  chat.querySelectorAll(".message").forEach(function(item) {
+    item.remove();
+  });
+
+  welcome.style.display = "block";
+
+  localStorage.removeItem(STORAGE_KEY);
+
+  question.value = "";
+  question.focus();
+}
+
+sendButton.addEventListener("click", sendMessage);
+
+question.addEventListener("keydown", function(event) {
   if (event.key === "Enter") {
     sendMessage();
   }
 });
 
-  document.getElementById("chat").innerHTML = "";
-localStorage.removeItem("hamooshaChat");
-document.getElementById("welcome").style.display = "block";
-  document.getElementById("question").value = "";
-}
+newChatButton.addEventListener("click", newChat);
+
+loadMessages();
 </script>
-function saveMessages() {
-  const chat = document.getElementById("chat");
-  localStorage.setItem("hamooshaChat", chat.innerHTML);
-}
-  
+
 </body>
 </html>
