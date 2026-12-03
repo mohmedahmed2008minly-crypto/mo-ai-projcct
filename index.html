@@ -3,7 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b12">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-512.png">
 <title>HAMOOSHA AI</title>
+
 <style>
 :root{
  --bg:#090b12;--panel:#111522;--card:#191f30;
@@ -16,14 +20,15 @@ body{
  font-family:Arial,sans-serif;height:100vh;
  display:flex;overflow:hidden
 }
-button,input,textarea{font:inherit}
+button,input{font:inherit}
 button{cursor:pointer}
 .sidebar{
  width:280px;flex-shrink:0;background:var(--panel);
  border-left:1px solid var(--border);
  display:flex;flex-direction:column;padding:20px;gap:15px;
 }
-.logo{font-size:24px;font-weight:bold;color:var(--purple)}
+.logo{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:bold;color:var(--purple)}
+.logo img{width:48px;height:48px;object-fit:cover;border-radius:13px;border:1px solid var(--border)}
 .logo small{display:block;font-size:10px;color:var(--muted);margin-top:5px;letter-spacing:2px}
 .primary{
  border:0;border-radius:12px;padding:14px;color:white;
@@ -43,26 +48,21 @@ button{cursor:pointer}
 }
 .chat-item:hover,.chat-item.active{background:#27243c;color:white}
 .chat-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
-.delete{
- border:0;background:transparent;color:#9299ae;
- padding:5px;font-size:16px;
-}
+.delete{border:0;background:transparent;color:#9299ae;padding:5px;font-size:16px}
 .delete:hover{color:#ff7777}
 .side-bottom{border-top:1px solid var(--border);padding-top:14px}
 .small-btn{
  width:100%;padding:11px;border:1px solid var(--border);
- border-radius:10px;background:var(--card);color:white;
- margin-top:7px;
+ border-radius:10px;background:var(--card);color:white;margin-top:7px;
 }
 .main{flex:1;min-width:0;display:flex;flex-direction:column}
 .top{
  height:65px;border-bottom:1px solid var(--border);
- display:flex;align-items:center;justify-content:space-between;
- padding:0 22px;
+ display:flex;align-items:center;justify-content:space-between;padding:0 22px;
 }
 .top-title{font-weight:bold}
 .status{font-size:12px;color:#e4b76c}
-.top-actions{display:flex;gap:8px}
+.top-actions{display:flex;gap:8px;align-items:center}
 .icon-btn{
  background:var(--card);color:white;border:1px solid var(--border);
  padding:9px 12px;border-radius:9px;
@@ -73,24 +73,21 @@ button{cursor:pointer}
 }
 .welcome{text-align:center;margin:auto;max-width:650px}
 .welcome .symbol{
- width:75px;height:75px;margin:auto auto 20px;
- border-radius:25px;display:grid;place-items:center;
- background:linear-gradient(135deg,#a66aff,#587cff);
- font-size:35px;font-weight:bold;
+ width:120px;height:120px;margin:auto auto 20px;
+ border-radius:30px;overflow:hidden;
+ border:2px solid #a66aff;
+ box-shadow:0 0 35px #8d54ff55;
 }
+.welcome .symbol img{width:100%;height:100%;object-fit:cover;display:block}
 .welcome h1{
- font-size:38px;
- background:linear-gradient(90deg,#bd82ff,#719aff);
+ font-size:38px;background:linear-gradient(90deg,#bd82ff,#719aff);
  color:transparent;background-clip:text;
 }
 .welcome p{color:var(--muted);line-height:1.8}
-.suggestions{
- display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:25px
-}
+.suggestions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:25px}
 .suggestion{
  text-align:right;padding:15px;background:var(--card);
- color:#d9d9e6;border:1px solid var(--border);
- border-radius:12px;
+ color:#d9d9e6;border:1px solid var(--border);border-radius:12px;
 }
 .suggestion:hover{border-color:var(--purple)}
 .message{
@@ -100,10 +97,7 @@ button{cursor:pointer}
 .user{align-self:flex-start;background:#49316d}
 .bot{align-self:flex-end;background:var(--card);border:1px solid var(--border)}
 .message-tools{display:flex;gap:8px;margin-top:8px}
-.message-tools button{
- background:transparent;color:var(--muted);
- border:0;font-size:12px;padding:4px;
-}
+.message-tools button{background:transparent;color:var(--muted);border:0;font-size:12px;padding:4px}
 .bottom{padding:15px 8% 20px}
 .inputbox{
  display:flex;gap:10px;background:var(--panel);
@@ -127,23 +121,27 @@ button{cursor:pointer}
 @media(max-width:700px){
  .sidebar{
   position:fixed;z-index:10;right:0;top:0;bottom:0;
-  width:280px;transform:translateX(100%);
-  transition:.2s;
+  width:280px;transform:translateX(100%);transition:.2s;
  }
  .sidebar.open{transform:translateX(0)}
  .chat{padding:20px 12px}
  .bottom{padding:12px}
  .welcome h1{font-size:28px}
+ .welcome .symbol{width:100px;height:100px}
  .suggestions{grid-template-columns:1fr}
  .message{max-width:95%}
 }
 </style>
 </head>
+
 <body>
 
 <aside class="sidebar" id="sidebar">
- <div class="logo">HAMOOSHA AI
-  <small>YOUR AI WORKSPACE</small>
+ <div class="logo">
+  <img src="icon-192.png" alt="HAMOOSHA">
+  <div>HAMOOSHA AI
+   <small>YOUR AI WORKSPACE</small>
+  </div>
  </div>
 
  <button class="primary" onclick="newChat()">＋ محادثة جديدة</button>
@@ -171,7 +169,9 @@ button{cursor:pointer}
 
  <section class="chat" id="chat">
   <div class="welcome" id="welcome">
-   <div class="symbol">H</div>
+   <div class="symbol">
+    <img src="icon-512.png" alt="HAMOOSHA AI">
+   </div>
    <h1>أهلاً بك في HAMOOSHA</h1>
    <p>مساحتك الذكية للتفكير والتعلم والإبداع.</p>
    <div class="suggestions">
@@ -225,9 +225,7 @@ function save(){
 function load(){
  try{
   let saved=localStorage.getItem(KEY);
-  if(!saved){
-   saved=localStorage.getItem(OLD_KEY);
-  }
+  if(!saved)saved=localStorage.getItem(OLD_KEY);
   conversations=saved?JSON.parse(saved):[];
   if(!Array.isArray(conversations))conversations=[];
  }catch(e){
@@ -235,18 +233,16 @@ function load(){
   notify("تعذر قراءة المحادثات المحفوظة.");
  }
  renderHistory();
- if(conversations.length){
-  openChat(conversations[0].id);
- }
+ if(conversations.length)openChat(conversations[0].id);
 }
 
 function renderHistory(){
  historyBox.innerHTML="";
  const term=document.getElementById("search").value.trim().toLowerCase();
 
- const filtered=conversations.filter(c=>{
-  return (c.title||"محادثة جديدة").toLowerCase().includes(term);
- });
+ const filtered=conversations.filter(c=>
+  (c.title||"محادثة جديدة").toLowerCase().includes(term)
+ );
 
  if(!filtered.length){
   historyBox.innerHTML='<div class="empty">لا توجد محادثات</div>';
@@ -266,7 +262,7 @@ function renderHistory(){
   del.className="delete";
   del.textContent="×";
   del.title="حذف المحادثة";
-  del.onclick=(e)=>{
+  del.onclick=e=>{
    e.stopPropagation();
    deleteChat(c.id);
   };
@@ -279,7 +275,9 @@ function renderHistory(){
 function showWelcome(){
  chat.innerHTML=`
  <div class="welcome" id="welcome">
-  <div class="symbol">H</div>
+  <div class="symbol">
+   <img src="icon-512.png" alt="HAMOOSHA AI">
+  </div>
   <h1>أهلاً بك في HAMOOSHA</h1>
   <p>مساحتك الذكية للتفكير والتعلم والإبداع.</p>
   <div class="suggestions">
@@ -306,9 +304,7 @@ function addMessage(type,text){
   copy.onclick=()=>{
    if(navigator.clipboard){
     navigator.clipboard.writeText(text).then(()=>notify("تم نسخ الرد"));
-   }else{
-    notify("النسخ غير متاح في هذا المتصفح");
-   }
+   }else notify("النسخ غير متاح في هذا المتصفح");
   };
   tools.appendChild(copy);
   wrap.appendChild(tools);
@@ -331,11 +327,8 @@ function openChat(id){
  if(!c)return;
  currentId=id;
  chat.innerHTML="";
- if(!c.messages.length){
-  showWelcome();
- }else{
-  c.messages.forEach(m=>addMessage(m.type,m.text));
- }
+ if(!c.messages.length)showWelcome();
+ else c.messages.forEach(m=>addMessage(m.type,m.text));
  renderHistory();
  document.getElementById("sidebar").classList.remove("open");
 }
@@ -364,8 +357,8 @@ function sendMessage(){
  input.value="";
 
  const reply=
- "أهلاً بك في HAMOOSHA AI!\n\n" +
- "هذه واجهة تجريبية، وتم حفظ رسالتك في محادثاتك.\n\n" +
+ "أهلاً بك في HAMOOSHA AI!\n\n"+
+ "هذه واجهة تجريبية، وتم حفظ رسالتك في محادثاتك.\n\n"+
  "سيتم تفعيل الردود الذكية بعد إعداد خادم آمن وربط نموذج ذكاء اصطناعي حقيقي.";
 
  c.messages.push({type:"bot",text:reply});
@@ -409,24 +402,28 @@ function exportChats(){
  a.href=url;
  a.download="hamoosha-conversations.json";
  a.click();
- URL.revokeObjectURL(url);
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
  notify("تم تجهيز ملف المحادثات");
 }
 
 function importChats(event){
  const file=event.target.files[0];
  if(!file)return;
+
  const reader=new FileReader();
  reader.onload=()=>{
   try{
    const data=JSON.parse(reader.result);
    if(!Array.isArray(data))throw new Error("invalid");
+
    const ids=new Set(conversations.map(c=>c.id));
    data.forEach(c=>{
     if(c.id && Array.isArray(c.messages) && !ids.has(c.id)){
      conversations.push(c);
+     ids.add(c.id);
     }
    });
+
    save();
    renderHistory();
    notify("تم استيراد المحادثات");
