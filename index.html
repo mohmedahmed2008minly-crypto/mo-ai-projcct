@@ -2,104 +2,184 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HAMOOSHA AI</title>
 <style>
+:root{
+ --bg:#090b12;--panel:#111522;--card:#191f30;
+ --border:#293047;--text:#f4f3fa;--muted:#9299ae;
+ --purple:#a66aff;--blue:#587cff;
+}
 *{box-sizing:border-box}
 body{
- margin:0;background:#090a12;color:#fff;
- font-family:Arial,sans-serif;display:flex;height:100vh;
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;height:100vh;
+ display:flex;overflow:hidden
 }
+button,input,textarea{font:inherit}
+button{cursor:pointer}
 .sidebar{
- width:260px;background:#10111c;padding:22px;
- border-left:1px solid #25263a;display:flex;
- flex-direction:column;gap:20px;
+ width:280px;flex-shrink:0;background:var(--panel);
+ border-left:1px solid var(--border);
+ display:flex;flex-direction:column;padding:20px;gap:15px;
 }
-.logo{font-size:25px;font-weight:bold;color:#bd83ff}
-.new{
- padding:13px;border:1px solid #45405f;
- background:#1b1b2b;color:white;border-radius:12px;
- cursor:pointer;font-size:15px;
+.logo{font-size:24px;font-weight:bold;color:var(--purple)}
+.logo small{display:block;font-size:10px;color:var(--muted);margin-top:5px;letter-spacing:2px}
+.primary{
+ border:0;border-radius:12px;padding:14px;color:white;
+ background:linear-gradient(120deg,var(--purple),var(--blue));
 }
-.history{flex:1;overflow:auto}
-.history-item{
- padding:12px;border-radius:10px;color:#aaa;
- cursor:pointer;margin-bottom:5px;
+.search{
+ width:100%;background:var(--card);color:white;
+ border:1px solid var(--border);border-radius:10px;
+ padding:12px;outline:none;
 }
-.history-item:hover{background:#24243a;color:white}
-.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.section-label{font-size:12px;color:var(--muted)}
+.history{overflow-y:auto;flex:1}
+.chat-item{
+ padding:12px;border-radius:10px;margin:4px 0;
+ color:#c5c8d5;display:flex;align-items:center;
+ justify-content:space-between;gap:5px;cursor:pointer;
+}
+.chat-item:hover,.chat-item.active{background:#27243c;color:white}
+.chat-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.delete{
+ border:0;background:transparent;color:#9299ae;
+ padding:5px;font-size:16px;
+}
+.delete:hover{color:#ff7777}
+.side-bottom{border-top:1px solid var(--border);padding-top:14px}
+.small-btn{
+ width:100%;padding:11px;border:1px solid var(--border);
+ border-radius:10px;background:var(--card);color:white;
+ margin-top:7px;
+}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
 .top{
- padding:20px 25px;border-bottom:1px solid #242438;
- display:flex;justify-content:space-between;
- color:#ccc;
+ height:65px;border-bottom:1px solid var(--border);
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 22px;
 }
-.status{color:#9e7bff;font-size:13px}
+.top-title{font-weight:bold}
+.status{font-size:12px;color:#e4b76c}
+.top-actions{display:flex;gap:8px}
+.icon-btn{
+ background:var(--card);color:white;border:1px solid var(--border);
+ padding:9px 12px;border-radius:9px;
+}
 .chat{
  flex:1;overflow-y:auto;padding:30px 8%;
- display:flex;flex-direction:column;gap:18px;
+ display:flex;flex-direction:column;gap:20px;
 }
-.welcome{text-align:center;margin:auto}
+.welcome{text-align:center;margin:auto;max-width:650px}
+.welcome .symbol{
+ width:75px;height:75px;margin:auto auto 20px;
+ border-radius:25px;display:grid;place-items:center;
+ background:linear-gradient(135deg,#a66aff,#587cff);
+ font-size:35px;font-weight:bold;
+}
 .welcome h1{
- font-size:42px;
- background:linear-gradient(90deg,#a76bff,#5c9cff);
+ font-size:38px;
+ background:linear-gradient(90deg,#bd82ff,#719aff);
  color:transparent;background-clip:text;
 }
-.welcome p{color:#999;font-size:17px}
-.message{
- max-width:85%;padding:15px 19px;
- border-radius:16px;line-height:1.8;
- white-space:pre-wrap;overflow-wrap:anywhere;
+.welcome p{color:var(--muted);line-height:1.8}
+.suggestions{
+ display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:25px
 }
-.user{background:#49316d;align-self:flex-start}
-.bot{background:#191b2c;align-self:flex-end}
+.suggestion{
+ text-align:right;padding:15px;background:var(--card);
+ color:#d9d9e6;border:1px solid var(--border);
+ border-radius:12px;
+}
+.suggestion:hover{border-color:var(--purple)}
+.message{
+ max-width:85%;padding:15px 18px;border-radius:16px;
+ line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;
+}
+.user{align-self:flex-start;background:#49316d}
+.bot{align-self:flex-end;background:var(--card);border:1px solid var(--border)}
+.message-tools{display:flex;gap:8px;margin-top:8px}
+.message-tools button{
+ background:transparent;color:var(--muted);
+ border:0;font-size:12px;padding:4px;
+}
 .bottom{padding:15px 8% 20px}
 .inputbox{
- display:flex;gap:10px;background:#171827;
- border:1px solid #383950;border-radius:16px;
- padding:9px;
+ display:flex;gap:10px;background:var(--panel);
+ border:1px solid var(--border);border-radius:16px;padding:10px;
 }
-input{
+.inputbox input{
  flex:1;min-width:0;background:transparent;
- border:0;outline:none;color:white;
- padding:12px;font-size:16px;
+ border:0;outline:none;color:white;padding:12px;
 }
 .send{
- border:0;border-radius:12px;padding:0 22px;
- background:linear-gradient(135deg,#9b5bdb,#536dce);
- color:white;cursor:pointer;font-size:15px;
+ background:linear-gradient(120deg,var(--purple),var(--blue));
+ border:0;color:white;border-radius:11px;padding:0 22px;
 }
-.note{text-align:center;color:#666;font-size:12px;margin-top:12px}
-@media(max-width:650px){
- .sidebar{width:65px;padding:12px 7px}
- .logo{font-size:12px;overflow:hidden}
- .new{font-size:0;padding:12px 2px}
- .new:after{content:"+";font-size:22px}
- .history{display:none}
+.note{text-align:center;color:var(--muted);font-size:11px;margin-top:10px}
+.empty{text-align:center;color:var(--muted);padding:20px}
+#notice{
+ position:fixed;bottom:20px;left:20px;background:#242b40;
+ border:1px solid var(--border);padding:12px 18px;
+ border-radius:10px;display:none;z-index:20;
+}
+@media(max-width:700px){
+ .sidebar{
+  position:fixed;z-index:10;right:0;top:0;bottom:0;
+  width:280px;transform:translateX(100%);
+  transition:.2s;
+ }
+ .sidebar.open{transform:translateX(0)}
  .chat{padding:20px 12px}
  .bottom{padding:12px}
- .welcome h1{font-size:29px}
+ .welcome h1{font-size:28px}
+ .suggestions{grid-template-columns:1fr}
+ .message{max-width:95%}
 }
 </style>
 </head>
 <body>
 
-<aside class="sidebar">
- <div class="logo">HAMOOSHA AI</div>
- <button class="new" onclick="newChat()">+ محادثة جديدة</button>
+<aside class="sidebar" id="sidebar">
+ <div class="logo">HAMOOSHA AI
+  <small>YOUR AI WORKSPACE</small>
+ </div>
+
+ <button class="primary" onclick="newChat()">＋ محادثة جديدة</button>
+ <input class="search" id="search" placeholder="ابحث في محادثاتك..." oninput="renderHistory()">
+
+ <div class="section-label">محادثاتك السابقة</div>
  <div class="history" id="history"></div>
- <div class="status">● الإصدار التجريبي</div>
+
+ <div class="side-bottom">
+  <button class="small-btn" onclick="exportChats()">⬇ تصدير المحادثات</button>
+  <button class="small-btn" onclick="document.getElementById('importFile').click()">⬆ استيراد المحادثات</button>
+  <input id="importFile" type="file" accept=".json" hidden onchange="importChats(event)">
+  <button class="small-btn" onclick="clearAll()">مسح كل المحادثات</button>
+ </div>
 </aside>
 
 <main class="main">
  <header class="top">
-  <b>HAMOOSHA AI</b>
-  <span class="status">AI ASSISTANT</span>
+  <div class="top-actions">
+   <button class="icon-btn" onclick="toggleSidebar()">☰</button>
+   <span class="top-title">HAMOOSHA AI</span>
+  </div>
+  <span class="status">● وضع تجريبي</span>
  </header>
 
  <section class="chat" id="chat">
   <div class="welcome" id="welcome">
-   <h1>مرحباً بك في HAMOOSHA</h1>
-   <p>مساعدك الذكي.. عالم جديد من الإمكانيات</p>
+   <div class="symbol">H</div>
+   <h1>أهلاً بك في HAMOOSHA</h1>
+   <p>مساحتك الذكية للتفكير والتعلم والإبداع.</p>
+   <div class="suggestions">
+    <button class="suggestion" onclick="suggest('ساعدني في تنظيم يومي')">📅 تنظيم يومي</button>
+    <button class="suggestion" onclick="suggest('اشرح لي درساً بطريقة سهلة')">📚 مساعد دراسي</button>
+    <button class="suggestion" onclick="suggest('ساعدني في كتابة كود')">💻 البرمجة</button>
+    <button class="suggestion" onclick="suggest('اقترح أفكاراً لمشروع جديد')">💡 أفكار جديدة</button>
+   </div>
   </div>
  </section>
 
@@ -108,87 +188,258 @@ input{
    <input id="question" placeholder="اكتب رسالتك هنا..." autocomplete="off">
    <button class="send" onclick="sendMessage()">إرسال ↑</button>
   </div>
-  <div class="note">قد تكون الردود التجريبية غير دقيقة</div>
+  <div class="note">HAMOOSHA AI — النسخة التجريبية. الردود الحالية تجريبية وليست من نموذج ذكاء اصطناعي.</div>
  </footer>
 </main>
 
+<div id="notice"></div>
+
 <script>
+const KEY="hamoosha_chats_v2";
+const OLD_KEY="hamoosha_chats";
+
+let conversations=[];
+let currentId=null;
+
 const chat=document.getElementById("chat");
 const input=document.getElementById("question");
 const historyBox=document.getElementById("history");
-let conversations=[];
-let currentId=Date.now();
+
+function notify(message){
+ const n=document.getElementById("notice");
+ n.textContent=message;
+ n.style.display="block";
+ setTimeout(()=>n.style.display="none",2500);
+}
 
 function save(){
  try{
-  localStorage.setItem("hamoosha_chats",JSON.stringify(conversations));
- }catch(e){}
+  localStorage.setItem(KEY,JSON.stringify(conversations));
+  return true;
+ }catch(e){
+  notify("تعذر الحفظ في المتصفح. مساحة التخزين قد تكون ممتلئة.");
+  return false;
+ }
 }
 
 function load(){
  try{
-  conversations=JSON.parse(localStorage.getItem("hamoosha_chats")||"[]");
- }catch(e){conversations=[]}
+  let saved=localStorage.getItem(KEY);
+  if(!saved){
+   saved=localStorage.getItem(OLD_KEY);
+  }
+  conversations=saved?JSON.parse(saved):[];
+  if(!Array.isArray(conversations))conversations=[];
+ }catch(e){
+  conversations=[];
+  notify("تعذر قراءة المحادثات المحفوظة.");
+ }
  renderHistory();
+ if(conversations.length){
+  openChat(conversations[0].id);
+ }
 }
 
 function renderHistory(){
  historyBox.innerHTML="";
- conversations.forEach(c=>{
+ const term=document.getElementById("search").value.trim().toLowerCase();
+
+ const filtered=conversations.filter(c=>{
+  return (c.title||"محادثة جديدة").toLowerCase().includes(term);
+ });
+
+ if(!filtered.length){
+  historyBox.innerHTML='<div class="empty">لا توجد محادثات</div>';
+  return;
+ }
+
+ filtered.forEach(c=>{
   const item=document.createElement("div");
-  item.className="history-item";
-  item.textContent=c.title;
-  item.onclick=()=>openChat(c.id);
+  item.className="chat-item"+(c.id===currentId?" active":"");
+
+  const name=document.createElement("span");
+  name.className="chat-name";
+  name.textContent=c.title||"محادثة جديدة";
+  name.onclick=()=>openChat(c.id);
+
+  const del=document.createElement("button");
+  del.className="delete";
+  del.textContent="×";
+  del.title="حذف المحادثة";
+  del.onclick=(e)=>{
+   e.stopPropagation();
+   deleteChat(c.id);
+  };
+
+  item.append(name,del);
   historyBox.appendChild(item);
  });
 }
 
+function showWelcome(){
+ chat.innerHTML=`
+ <div class="welcome" id="welcome">
+  <div class="symbol">H</div>
+  <h1>أهلاً بك في HAMOOSHA</h1>
+  <p>مساحتك الذكية للتفكير والتعلم والإبداع.</p>
+  <div class="suggestions">
+   <button class="suggestion" onclick="suggest('ساعدني في تنظيم يومي')">📅 تنظيم يومي</button>
+   <button class="suggestion" onclick="suggest('اشرح لي درساً بطريقة سهلة')">📚 مساعد دراسي</button>
+   <button class="suggestion" onclick="suggest('ساعدني في كتابة كود')">💻 البرمجة</button>
+   <button class="suggestion" onclick="suggest('اقترح أفكاراً لمشروع جديد')">💡 أفكار جديدة</button>
+  </div>
+ </div>`;
+}
+
 function addMessage(type,text){
- const div=document.createElement("div");
- div.className="message "+type;
- div.textContent=text;
- chat.appendChild(div);
+ const wrap=document.createElement("div");
+ const bubble=document.createElement("div");
+ bubble.className="message "+type;
+ bubble.textContent=text;
+ wrap.appendChild(bubble);
+
+ if(type==="bot"){
+  const tools=document.createElement("div");
+  tools.className="message-tools";
+  const copy=document.createElement("button");
+  copy.textContent="نسخ الرد";
+  copy.onclick=()=>{
+   if(navigator.clipboard){
+    navigator.clipboard.writeText(text).then(()=>notify("تم نسخ الرد"));
+   }else{
+    notify("النسخ غير متاح في هذا المتصفح");
+   }
+  };
+  tools.appendChild(copy);
+  wrap.appendChild(tools);
+ }
+ chat.appendChild(wrap);
  chat.scrollTop=chat.scrollHeight;
+}
+
+function newChat(){
+ currentId="chat_"+Date.now()+"_"+Math.random().toString(36).slice(2,7);
+ showWelcome();
+ input.value="";
+ renderHistory();
+ document.getElementById("sidebar").classList.remove("open");
+ input.focus();
+}
+
+function openChat(id){
+ const c=conversations.find(x=>x.id===id);
+ if(!c)return;
+ currentId=id;
+ chat.innerHTML="";
+ if(!c.messages.length){
+  showWelcome();
+ }else{
+  c.messages.forEach(m=>addMessage(m.type,m.text));
+ }
+ renderHistory();
+ document.getElementById("sidebar").classList.remove("open");
 }
 
 function sendMessage(){
  const message=input.value.trim();
  if(!message)return;
 
- let conversation=conversations.find(c=>c.id===currentId);
- if(!conversation){
-  conversation={id:currentId,title:message.slice(0,30),messages:[]};
-  conversations.unshift(conversation);
+ let c=conversations.find(x=>x.id===currentId);
+ if(!c){
+  c={
+   id:currentId||("chat_"+Date.now()),
+   title:message.slice(0,35),
+   messages:[],
+   createdAt:Date.now()
+  };
+  currentId=c.id;
+  conversations.unshift(c);
  }
- conversation.messages.push({type:"user",text:message});
- document.getElementById("welcome")?.remove();
+
+ if(!c.messages.length)c.title=message.slice(0,35);
+
+ c.messages.push({type:"user",text:message});
+ chat.querySelector(".welcome")?.remove();
  addMessage("user",message);
  input.value="";
 
- const reply="أهلاً بك في HAMOOSHA AI! هذه نسخة تجريبية من واجهتنا الجديدة. سيتم ربط المساعد بمحرك الذكاء الاصطناعي الحقيقي في المرحلة القادمة.";
- conversation.messages.push({type:"bot",text:reply});
+ const reply=
+ "أهلاً بك في HAMOOSHA AI!\n\n" +
+ "هذه واجهة تجريبية، وتم حفظ رسالتك في محادثاتك.\n\n" +
+ "سيتم تفعيل الردود الذكية بعد إعداد خادم آمن وربط نموذج ذكاء اصطناعي حقيقي.";
+
+ c.messages.push({type:"bot",text:reply});
  addMessage("bot",reply);
+
  save();
  renderHistory();
 }
 
-function openChat(id){
- currentId=id;
- chat.innerHTML="";
- const c=conversations.find(x=>x.id===id);
- if(!c)return;
- c.messages.forEach(m=>addMessage(m.type,m.text));
+function suggest(text){
+ input.value=text;
+ sendMessage();
 }
 
-function newChat(){
- currentId=Date.now();
- chat.innerHTML="";
- const welcome=document.createElement("div");
- welcome.className="welcome";
- welcome.id="welcome";
- welcome.innerHTML="<h1>مرحباً بك في HAMOOSHA</h1><p>مساعدك الذكي.. عالم جديد من الإمكانيات</p>";
- chat.appendChild(welcome);
- input.value="";
+function deleteChat(id){
+ if(!confirm("هل تريد حذف هذه المحادثة نهائياً؟"))return;
+ conversations=conversations.filter(c=>c.id!==id);
+ if(currentId===id){
+  currentId=null;
+  showWelcome();
+ }
+ save();
+ renderHistory();
+ notify("تم حذف المحادثة");
+}
+
+function clearAll(){
+ if(!confirm("هل تريد حذف جميع المحادثات؟"))return;
+ conversations=[];
+ currentId=null;
+ save();
+ showWelcome();
+ renderHistory();
+ notify("تم مسح المحادثات");
+}
+
+function exportChats(){
+ const blob=new Blob([JSON.stringify(conversations,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="hamoosha-conversations.json";
+ a.click();
+ URL.revokeObjectURL(url);
+ notify("تم تجهيز ملف المحادثات");
+}
+
+function importChats(event){
+ const file=event.target.files[0];
+ if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const data=JSON.parse(reader.result);
+   if(!Array.isArray(data))throw new Error("invalid");
+   const ids=new Set(conversations.map(c=>c.id));
+   data.forEach(c=>{
+    if(c.id && Array.isArray(c.messages) && !ids.has(c.id)){
+     conversations.push(c);
+    }
+   });
+   save();
+   renderHistory();
+   notify("تم استيراد المحادثات");
+  }catch(e){
+   notify("ملف غير صالح");
+  }
+  event.target.value="";
+ };
+ reader.readAsText(file);
+}
+
+function toggleSidebar(){
+ document.getElementById("sidebar").classList.toggle("open");
 }
 
 input.addEventListener("keydown",e=>{
