@@ -1,203 +1,235 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101020">
+<link rel="manifest" href="./manifest.json">
 <title>Hamoosha AI</title>
 <style>
-* {
-  box-sizing: border-box;
-}
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #101020;
-  color: white;
-  min-height: 100vh;
-  display: flex;
-}
-.sidebar {
-  width: 250px;
-  background: #17172b;
-  padding: 25px 18px;
-  border-left: 1px solid #292943;
-}
-.logo {
-  font-size: 25px;
-  font-weight: bold;
-  color: #d68aff;
-  margin-bottom: 35px;
-}
-.new-chat {
-  width: 100%;
-  padding: 14px;
-  border: 1px solid #555078;
-  border-radius: 12px;
-  background: #24243d;
-  color: white;
-  font-size: 15px;
-  cursor: pointer;
-}
-.main {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  padding: 25px;
-}
-.top {
-  text-align: center;
-  font-size: 14px;
-  color: #aaa;
-}
-.welcome {
-  margin: auto;
-  text-align: center;
-  width: 100%;
-  max-width: 700px;
-}
-.welcome h1 {
-  font-size: 38px;
-  color: #d68aff;
-}
-.welcome p {
-  color: #bbb;
-  font-size: 17px;
-}
-.chat {
-  width: 100%;
-  max-width: 800px;
-  margin: 20px auto;
-  flex: 1;
-  overflow-y: auto;
-}
-.message {
-  padding: 14px 18px;
-  margin: 12px 0;
-  border-radius: 14px;
-  line-height: 1.7;
-  max-width: 85%;
-  white-space: pre-wrap;
-}
-.user {
-  background: #663c91;
-  margin-right: auto;
-}
-.bot {
-  background: #25253d;
-  margin-left: auto;
-}
-.input-area {
-  max-width: 800px;
-  width: 100%;
-  margin: 15px auto 0;
-  display: flex;
-  gap: 10px;
-}
-input {
-  flex: 1;
-  padding: 17px;
-  border: 1px solid #484866;
-  border-radius: 14px;
-  background: #202037;
-  color: white;
-  font-size: 16px;
-  outline: none;
-}
-.send {
-  padding: 0 24px;
-  border: none;
-  border-radius: 14px;
-  background: #b76be5;
-  color: white;
-  font-size: 16px;
-  cursor: pointer;
-}
-.footer {
-  text-align: center;
-  color: #777;
-  font-size: 12px;
-  margin-top: 12px;
-}
-@media(max-width:650px) {
-  .sidebar {
-    display: none;
-  }
-  .main {
-    padding: 15px;
-  }
-  .welcome h1 {
-    font-size: 30px;
-  }
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#101020;color:#fff;min-height:100vh}
+button,input{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{width:280px;flex-shrink:0;background:#17172b;padding:18px;border-left:1px solid #292941;display:flex;flex-direction:column;gap:13px}
+.logo{font-size:24px;font-weight:bold;color:#a78bfa;padding:5px 2px}
+.new-chat,.clear-history{width:100%;padding:12px;border:1px solid #555078;border-radius:10px;background:#272442;color:#fff}
+.new-chat:hover,.clear-history:hover,.send:hover{filter:brightness(1.15)}
+.side-note{color:#9996b5;font-size:13px;line-height:1.8}
+.history-heading{display:flex;align-items:center;justify-content:space-between;color:#c9c4e2;font-size:13px;margin-top:8px}
+.search{width:100%;padding:10px;border-radius:9px;border:1px solid #494565;background:#202039;color:#fff;outline:none}
+.search:focus{border-color:#a78bfa}
+.history-list{display:flex;flex-direction:column;gap:7px;overflow-y:auto;max-height:calc(100vh - 300px)}
+.history-row{display:flex;gap:5px;align-items:stretch}
+.history-item{flex:1;min-width:0;text-align:right;border:1px solid transparent;color:#d7d3e8;background:transparent;border-radius:8px;padding:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.history-item:hover,.history-item.active{background:#25243d;border-color:#494565}
+.delete-chat{width:36px;flex-shrink:0;border:1px solid transparent;border-radius:8px;background:transparent;color:#aaa3c5}
+.delete-chat:hover{background:#442b3d;color:#ffb4c2}
+.empty-history{color:#8985a3;font-size:12px;line-height:1.7;padding:8px}
+.clear-history{margin-top:auto;background:#211e35;color:#c7bfdf;font-size:12px}
+.main{flex:1;min-width:0;display:flex;flex-direction:column;min-height:100vh}
+.topbar{padding:18px 22px;border-bottom:1px solid #292941;font-size:19px;font-weight:bold;color:#ddd6fe}
+.status{font-size:12px;color:#9996b5;font-weight:normal;margin-right:8px}
+.chat{flex:1;padding:24px;overflow-y:auto;width:100%;max-width:1000px;margin:0 auto}
+.welcome{text-align:center;margin:12vh auto 30px;max-width:560px}
+.welcome h1{color:#a78bfa;font-size:32px}
+.welcome p{color:#b9b7cc;line-height:1.9}
+.message{max-width:780px;margin:15px 0;padding:14px 18px;border-radius:14px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+.user{background:#39305f;margin-right:auto;margin-left:0}
+.bot{background:#202039;border:1px solid #343451;margin-left:auto;margin-right:0}
+.message-label{display:block;color:#b8a7f5;font-size:11px;margin-bottom:5px}
+.typing{color:#b9b7cc;font-size:13px;margin:12px 4px}
+.input-wrap{border-top:1px solid #292941;padding:14px}
+.input-area{display:flex;gap:10px;max-width:900px;width:100%;margin:auto}
+.input-area input{flex:1;min-width:0;padding:15px;border-radius:12px;border:1px solid #494565;background:#202039;color:#fff;outline:none}
+.input-area input:focus{border-color:#a78bfa}
+.send{padding:0 23px;border:0;border-radius:12px;background:#7955d9;color:#fff}
+.send:disabled,.input-area input:disabled{opacity:.6;cursor:not-allowed}
+.hint{text-align:center;color:#77758e;font-size:11px;padding-top:9px}
+.footer{text-align:center;color:#77758e;font-size:12px;padding:0 10px 12px}
+@media(max-width:650px){
+ .sidebar{width:145px;padding:10px;gap:10px}
+ .logo{font-size:16px}.side-note{font-size:10px}
+ .history-heading{font-size:11px}.history-item{font-size:11px;padding:8px 5px}
+ .delete-chat{width:27px;font-size:11px}.search{font-size:11px;padding:8px}
+ .chat{padding:12px}.welcome{margin-top:7vh}.welcome h1{font-size:24px}
+ .input-area{gap:7px}.input-area input{padding:12px;font-size:14px}.send{padding:0 13px}
 }
 </style>
 </head>
 <body>
-
-<aside class="sidebar">
+<div class="app">
+ <aside class="sidebar">
   <div class="logo">Hamoosha AI</div>
-  <button class="new-chat" onclick="newChat()">+ محادثة جديدة</button>
-</aside>
-
-<main class="main">
-  <div class="top">مساعدك الذكي</div>
-
-  <section class="welcome" id="welcome">
+  <button class="new-chat" id="newChat">＋ محادثة جديدة</button>
+  <div class="side-note">مساعدك الذكي<br>نسخة تطويرية</div>
+  <div class="history-heading"><span>المحادثات السابقة</span></div>
+  <input class="search" id="searchChats" type="search" placeholder="ابحث في المحادثات...">
+  <div class="history-list" id="historyList"></div>
+  <button class="clear-history" id="clearHistory">مسح كل المحادثات</button>
+ </aside>
+ <main class="main">
+  <div class="topbar">Hamoosha AI <span class="status" id="connectionStatus">الواجهة جاهزة</span></div>
+  <div class="chat" id="chat">
+   <div class="welcome" id="welcome">
     <h1>أهلاً بك في Hamoosha AI</h1>
-    <p>اسألني عن أي شيء، وسنعمل على تطوير المساعد معاً.</p>
-  </section>
-
-  <section class="chat" id="chat"></section>
-
-  <div class="input-area">
-    <input id="question" type="text" placeholder="اكتب رسالتك هنا...">
-    <button class="send" onclick="sendMessage()">إرسال</button>
+    <p>اكتب سؤالك وابدأ محادثتك. سيتم تفعيل الردود الذكية بعد توصيل السيرفر الآمن.</p>
+   </div>
   </div>
-
-  <div class="footer">
-    Hamoosha AI — الإصدار التجريبي
+  <div class="input-wrap">
+   <div class="input-area">
+    <input type="text" id="question" placeholder="اكتب رسالتك هنا..." autocomplete="off">
+    <button class="send" id="send">إرسال</button>
+   </div>
+   <div class="hint">لا تشارك كلمات المرور أو المعلومات الشخصية الحساسة.</div>
   </div>
-</main>
-
+  <div class="footer">Hamoosha AI - نسخة تطويرية</div>
+ </main>
+</div>
 <script>
-function sendMessage() {
-  const input = document.getElementById("question");
-  const chat = document.getElementById("chat");
-  const welcome = document.getElementById("welcome");
-  const message = input.value.trim();
+(function(){
+ "use strict";
+ const chat=document.getElementById("chat");
+ const question=document.getElementById("question");
+ const sendButton=document.getElementById("send");
+ const newChatButton=document.getElementById("newChat");
+ const welcome=document.getElementById("welcome");
+ const historyList=document.getElementById("historyList");
+ const searchChats=document.getElementById("searchChats");
+ const clearHistoryButton=document.getElementById("clearHistory");
+ const connectionStatus=document.getElementById("connectionStatus");
 
-  if (message === "") return;
+ // سنربط هذا العنوان بالسيرفر بعد إعداده. لا تضع مفاتيح سرية هنا.
+ const API_ENDPOINT="/api/chat";
+ const CHATS_KEY="hamooshaChatsV2";
+ const ACTIVE_KEY="hamooshaActiveChatV2";
+ let chats=readChats();
+ let activeChatId=localStorage.getItem(ACTIVE_KEY)||null;
+ let busy=false;
 
-  welcome.style.display = "none";
-
-  const userMessage = document.createElement("div");
-  userMessage.className = "message user";
-  userMessage.textContent = message;
-  chat.appendChild(userMessage);
-
-  input.value = "";
-
-  const botMessage = document.createElement("div");
-  botMessage.className = "message bot";
-  botMessage.textContent =
-    "أهلاً بك! أنا Hamoosha AI، وما زلنا نعمل على تطويري وربطي بالذكاء الاصطناعي الحقيقي. ❤️";
-  chat.appendChild(botMessage);
-
-  chat.scrollTop = chat.scrollHeight;
-}
-
-function newChat() {
-  document.getElementById("chat").innerHTML = "";
-  document.getElementById("welcome").style.display = "block";
-  document.getElementById("question").value = "";
-}
-
-document.getElementById("question").addEventListener("keydown", function(event) {
-  if (event.key === "Enter") {
-    sendMessage();
+ function readChats(){
+  try{
+   const value=JSON.parse(localStorage.getItem(CHATS_KEY)||"[]");
+   return Array.isArray(value)?value:[];
+  }catch(e){return [];}
+ }
+ function saveChats(){
+  try{
+   localStorage.setItem(CHATS_KEY,JSON.stringify(chats));
+   if(activeChatId)localStorage.setItem(ACTIVE_KEY,activeChatId);
+   else localStorage.removeItem(ACTIVE_KEY);
+  }catch(e){showNotice("تعذر حفظ المحادثات على هذا المتصفح.");}
+ }
+ function currentChat(){return chats.find(item=>item.id===activeChatId);}
+ function makeId(){return String(Date.now())+String(Math.floor(Math.random()*10000));}
+ function createChat(){
+  const item={id:makeId(),title:"محادثة جديدة",messages:[]};
+  chats.unshift(item);activeChatId=item.id;saveChats();renderChat();renderHistory();question.focus();
+ }
+ function addMessageElement(text,type){
+  const box=document.createElement("div");box.className="message "+type;
+  const label=document.createElement("span");label.className="message-label";
+  label.textContent=type==="user"?"أنت":"Hamoosha AI";
+  const body=document.createElement("div");body.textContent=text;
+  box.appendChild(label);box.appendChild(body);chat.appendChild(box);
+ }
+ function renderChat(){
+  chat.innerHTML="";
+  const item=currentChat();
+  if(!item||item.messages.length===0){
+   chat.appendChild(welcome);welcome.style.display="block";
+  }else{
+   welcome.style.display="none";
+   item.messages.forEach(message=>addMessageElement(message.text,message.role==="user"?"user":"bot"));
   }
-});
+  chat.scrollTop=chat.scrollHeight;renderHistory();
+ }
+ function renderHistory(){
+  historyList.innerHTML="";
+  const term=searchChats.value.trim().toLowerCase();
+  const filtered=chats.filter(item=>(item.title||"محادثة جديدة").toLowerCase().includes(term));
+  if(!filtered.length){
+   const empty=document.createElement("div");empty.className="empty-history";
+   empty.textContent=chats.length?"لا توجد محادثة بهذا الاسم.":"لسه مفيش محادثات محفوظة.";
+   historyList.appendChild(empty);return;
+  }
+  filtered.forEach(item=>{
+   const row=document.createElement("div");row.className="history-row";
+   const open=document.createElement("button");
+   open.className="history-item"+(item.id===activeChatId?" active":"");
+   open.textContent=item.title||"محادثة جديدة";open.title=open.textContent;
+   open.addEventListener("click",()=>{activeChatId=item.id;saveChats();renderChat();});
+   const del=document.createElement("button");del.className="delete-chat";
+   del.type="button";del.textContent="×";del.title="حذف المحادثة";
+   del.setAttribute("aria-label","حذف المحادثة");
+   del.addEventListener("click",()=>{
+    if(!confirm("هل تريد حذف هذه المحادثة؟"))return;
+    chats=chats.filter(chatItem=>chatItem.id!==item.id);
+    if(activeChatId===item.id)activeChatId=chats.length?chats[0].id:null;
+    saveChats();
+    if(!currentChat()&&chats.length===0)createChat();else renderChat();
+    renderHistory();
+   });
+   row.appendChild(open);row.appendChild(del);historyList.appendChild(row);
+  });
+ }
+ function showNotice(text){
+  const notice=document.createElement("div");notice.className="message bot";notice.textContent=text;
+  chat.appendChild(notice);chat.scrollTop=chat.scrollHeight;
+ }
+ function setBusy(value){
+  busy=value;sendButton.disabled=value;question.disabled=value;
+  sendButton.textContent=value?"...":"إرسال";
+ }
+ async function askServer(messages){
+  const response=await fetch(API_ENDPOINT,{
+   method:"POST",headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({messages:messages})
+  });
+  if(!response.ok)throw new Error("تعذر الاتصال بالسيرفر ("+response.status+").");
+  const data=await response.json();
+  if(!data||typeof data.reply!=="string")throw new Error("صيغة الرد من السيرفر غير صحيحة.");
+  return data.reply;
+ }
+ async function sendMessage(){
+  if(busy)return;
+  const text=question.value.trim();if(!text)return;
+  if(!currentChat())createChat();
+  const item=currentChat();
+  item.messages.push({role:"user",text:text});
+  if(item.messages.length===1)item.title=text.length>32?text.slice(0,32)+"...":text;
+  question.value="";saveChats();renderChat();setBusy(true);
+  const typing=document.createElement("div");typing.className="typing";
+  typing.textContent="Hamoosha AI يجهّز الرد...";chat.appendChild(typing);chat.scrollTop=chat.scrollHeight;
+  try{
+   const reply=await askServer(item.messages);
+   item.messages.push({role:"assistant",text:reply});
+   connectionStatus.textContent="متصل بالسيرفر";
+  }catch(error){
+   item.messages.push({role:"assistant",text:"لسه السيرفر مش متوصل أو مش شغال. الواجهة جاهزة، لكن الرد الذكي يحتاج إعداد السيرفر أولاً."});
+   connectionStatus.textContent="بانتظار توصيل السيرفر";
+  }finally{
+   if(typing.parentNode)typing.parentNode.removeChild(typing);
+   saveChats();renderChat();setBusy(false);question.focus();
+  }
+ }
+ newChatButton.addEventListener("click",createChat);
+ sendButton.addEventListener("click",sendMessage);
+ question.addEventListener("keydown",event=>{if(event.key==="Enter")sendMessage();});
+ searchChats.addEventListener("input",renderHistory);
+ clearHistoryButton.addEventListener("click",()=>{
+  if(!chats.length)return;
+  if(!confirm("هل أنت متأكد أنك تريد مسح كل المحادثات؟"))return;
+  chats=[];activeChatId=null;saveChats();createChat();
+ });
+ if(!currentChat()&&chats.length)activeChatId=chats[0].id;
+ if(!currentChat())createChat();else renderChat();
+ renderHistory();
+ if("serviceWorker" in navigator&&location.protocol==="https:"){
+  window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));
+ }
+})();
 </script>
-
 </body>
 </html>
